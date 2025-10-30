@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-glass-root",
+  "type": "registry:component",
+  "title": "Liquid Glass Root",
+  "description": "The root component for the liquid glass effect",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/liquid-glass/LiquidGlassRoot.tsx",
+      "content": "/**\r\n * LiquidGlassRoot - Global SVG filters for liquid glass effect\r\n * This component should be rendered once at the root level of your application\r\n */\r\nexport function LiquidGlassRoot() {\r\n  return (\r\n    <svg \r\n      width=\"0\" \r\n      height=\"0\" \r\n      style={{\r\n        position: \"fixed\",\r\n        left: \"-9999px\",\r\n        top: \"-9999px\"\r\n      }}\r\n      aria-hidden=\"true\"\r\n    >\r\n      <defs>\r\n        {/* Filter for Card components - turbulence noise effect */}\r\n        <filter \r\n          id=\"liquid-glass-card\" \r\n          x=\"0%\" \r\n          y=\"0%\" \r\n          width=\"100%\" \r\n          height=\"100%\" \r\n          filterUnits=\"objectBoundingBox\"\r\n        >\r\n          <feTurbulence \r\n            type=\"fractalNoise\" \r\n            baseFrequency=\"0.003\" \r\n            numOctaves=\"2\" \r\n            seed=\"7\" \r\n            result=\"noise\"\r\n          />\r\n          <feGaussianBlur \r\n            in=\"noise\" \r\n            stdDeviation=\"1.2\" \r\n            result=\"map\"\r\n          />\r\n          <feDisplacementMap \r\n            in=\"SourceGraphic\" \r\n            in2=\"map\" \r\n            scale=\"110\" \r\n            xChannelSelector=\"R\" \r\n            yChannelSelector=\"G\"\r\n          />\r\n        </filter>\r\n\r\n        {/* Filter for Button components - backdrop effect */}\r\n        <filter\r\n          id=\"liquid-glass-button\"\r\n          x=\"-50%\"\r\n          y=\"-50%\"\r\n          width=\"200%\"\r\n          height=\"200%\"\r\n          primitiveUnits=\"objectBoundingBox\"\r\n        >\r\n          <feTurbulence \r\n            type=\"fractalNoise\" \r\n            baseFrequency=\"0.01\" \r\n            numOctaves=\"3\" \r\n            seed=\"2\" \r\n            result=\"noise\"\r\n          />\r\n          <feGaussianBlur \r\n            in=\"SourceGraphic\" \r\n            stdDeviation=\"0.02\" \r\n            result=\"blur\"\r\n          />\r\n          <feDisplacementMap\r\n            in=\"blur\"\r\n            in2=\"noise\"\r\n            scale=\"0.8\"\r\n            xChannelSelector=\"R\"\r\n            yChannelSelector=\"G\"\r\n          />\r\n        </filter>\r\n      </defs>\r\n    </svg>\r\n  );\r\n}",
+      "type": "registry:component",
+      "target": "components/ui/liquid-glass/LiquidGlassRoot.tsx"
+    }
+  ]
+}

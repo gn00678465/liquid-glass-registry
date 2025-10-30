@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:component",
+  "title": "Liquid Glass Card",
+  "description": "A card component with a liquid glass effect",
+  "registryDependencies": [
+    "card"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/liquid-glass/card.tsx",
+      "content": "import { cva } from \"class-variance-authority\";\r\nimport type { VariantProps } from \"class-variance-authority\";\r\nimport { cn } from \"@/lib/utils\";\r\nimport {\r\n  CardAction,\r\n  CardContent,\r\n  CardDescription,\r\n  CardFooter,\r\n  CardHeader,\r\n  CardTitle,\r\n  Card as ShadcnCard,\r\n} from \"@/components/ui/card\";\r\nimport './styles/liquid-glass.css';\r\n\r\nexport const cardVariants = cva(\"\", {\r\n  variants: {\r\n\r\n  },\r\n  defaultVariants: {\r\n  },\r\n});\r\n\r\nexport interface LiquidGlassCardProps\r\n  extends React.ComponentProps<\"div\">,\r\n    VariantProps<typeof cardVariants> {\r\n  asChild?: boolean;\r\n}\r\n\r\nfunction LiquidGlassCard({ ...props }: LiquidGlassCardProps) {\r\n  const { className } = props;\r\n\r\n  return (\r\n    <div\r\n      className={cn(\r\n        \"relative rounded-xl liquid-glass liquid-glass-card\",\r\n        className\r\n      )}\r\n    >\r\n      <ShadcnCard\r\n        {...props}\r\n        className={cn(\r\n          \"rounded-none border-0 !w-full bg-transparent shadow-none\",\r\n          className\r\n        )}\r\n      />\r\n    </div>\r\n  );\r\n}\r\n\r\nexport {\r\n  LiquidGlassCard,\r\n  CardAction,\r\n  CardContent,\r\n  CardDescription,\r\n  CardFooter,\r\n  CardHeader,\r\n  CardTitle,\r\n}",
+      "type": "registry:component",
+      "target": "components/ui/liquid-glass/card.tsx"
+    },
+    {
+      "path": "src/components/ui/liquid-glass/styles/liquid-glass.css",
+      "content": ".liquid-glass {\r\n  /* 用 box-shadow 取代邊框，營造厚度與光暈 */\r\n  box-shadow:\r\n    inset 0 1px 0 rgba(255,255,255,0.45),\r\n    inset 0 -1px 0 rgba(255,255,255,0.18),\r\n    inset 6px 6px 16px rgba(255,255,255,0.12),\r\n    0 10px 28px rgba(0,0,0,0.35);\r\n  \r\n  background: rgba(255,255,255, 0.1);\r\n/*     mask: linear-gradient(90deg, transparent, #000); */\r\n\r\n  /* Card variant - 真正的液態關鍵：先模糊、再用 SVG 位移地圖扭曲背景 */\r\n  &.liquid-glass-card {\r\n    backdrop-filter: blur(2px) url(#liquid-glass-card);\r\n  }\r\n\r\n  /* Button variant - 使用不同的 filter */\r\n  &.liquid-glass-button {\r\n    backdrop-filter: url(#liquid-glass-button);\r\n    /* 修正 transform: scale 搭配 backdrop-filter 的問題 */\r\n    will-change: transform;\r\n    transform: translateZ(0);\r\n    isolation: isolate;\r\n  }\r\n}\r\n\r\n@supports not (backdrop-filter: blur(2px)) {\r\n  .liquid-glass {\r\n    background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));\r\n  }\r\n}",
+      "type": "registry:component",
+      "target": "components/ui/liquid-glass/styles/liquid-glass.css"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "liquid-glass",
+  "homepage": "https://liquid-glass.com",
+  "items": [
+    {
+      "name": "liquid-glass-root",
+      "type": "registry:component",
+      "title": "Liquid Glass Root",
+      "description": "The root component for the liquid glass effect",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/liquid-glass/LiquidGlassRoot.tsx",
+          "type": "registry:component",
+          "target": "components/ui/liquid-glass/LiquidGlassRoot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Liquid Glass Button",
+      "description": "A button component with a liquid glass effect",
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "src/components/ui/liquid-glass/button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/liquid-glass/button.tsx"
+        },
+        {
+          "path": "src/components/ui/liquid-glass/styles/liquid-glass.css",
+          "type": "registry:component",
+          "target": "components/ui/liquid-glass/styles/liquid-glass.css"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:component",
+      "title": "Liquid Glass Card",
+      "description": "A card component with a liquid glass effect",
+      "registryDependencies": ["card"],
+      "files": [
+        {
+          "path": "src/components/ui/liquid-glass/card.tsx",
+          "type": "registry:component",
+          "target": "components/ui/liquid-glass/card.tsx"
+        },
+        {
+          "path": "src/components/ui/liquid-glass/styles/liquid-glass.css",
+          "type": "registry:component",
+          "target": "components/ui/liquid-glass/styles/liquid-glass.css"
+        }
+      ]
+    }
+  ]
+}
