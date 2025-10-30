@@ -3,6 +3,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import Header from '../components/Header'
+import { LiquidGlassRoot } from '../components/ui/liquid-glass/LiquidGlassRoot'
 
 import appCss from '../styles.css?url'
 
@@ -38,6 +39,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <LiquidGlassRoot />
         <Header />
         {children}
         <TanStackDevtools
